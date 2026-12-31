@@ -52,6 +52,7 @@
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
             android:exported="true"
             android:launchMode="singleTop"
+            android:supportsPictureInPicture="true"
             android:theme="@style/Theme.Gallery.Splash"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -88,7 +89,7 @@
             android:label="@string/widget_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.iarisu.gallery.ACTION_REFRESH_WIDGET" />
+                <action android:name="com.arisu.gallery.ACTION_REFRESH_WIDGET" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"

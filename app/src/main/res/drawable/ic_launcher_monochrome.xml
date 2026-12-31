@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Matching monochrome silhouette for Android 13+ themed launchers -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="-9">
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="3.2"
+            android:pathData="M36,28 H70 A7,7 0 0,1 77,35 V40 M29,69 V35 A7,7 0 0,1 36,28" />
+    </group>
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.6"
+        android:strokeLineJoin="round"
+        android:pathData="M39,32 H73 A8,8 0 0,1 81,40 V72 A8,8 0 0,1 73,80 H39 A8,8 0 0,1 31,72 V40 A8,8 0 0,1 39,32 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M65.5,43 A5,5 0 1,1 65.49,43 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M32.4,73.5 L49,54.2 Q50.8,52.2 52.8,54.1 L68,69.8 L74.2,63.5 Q75.8,61.8 77.6,63.6 L80.1,68.8 A7.2,7.2 0 0,1 73,79.1 H39 A7.1,7.1 0 0,1 32.4,73.5 Z" />
+</vector>

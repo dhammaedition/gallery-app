@@ -1,7 +1,7 @@
 # Preserve Room entities & DAOs
 -keep class * extends androidx.room.RoomDatabase { *; }
 -keep @androidx.room.Entity class * { *; }
--keep class com.iarisu.gallery.data.model.** { *; }
+-keep class com.arisu.gallery.data.model.** { *; }
 
 # Preserve Media3 ExoPlayer reflection entry points
 -dontwarn androidx.media3.**
