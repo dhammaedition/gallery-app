@@ -170,13 +170,13 @@ fun AlbumsScreen(
                 )
             }
             IconButton(onClick = { showCreateDialog = true }) {
-                Icon(Icons.Outlined.Add, contentDescription = "Create album")
+                Icon(Icons.Outlined.Add, contentDescription = "Create album", tint = MaterialTheme.colorScheme.onBackground)
             }
             IconButton(onClick = { showSortSheet = true }) {
-                Icon(Icons.AutoMirrored.Outlined.Sort, contentDescription = "Sort albums")
+                Icon(Icons.AutoMirrored.Outlined.Sort, contentDescription = "Sort albums", tint = MaterialTheme.colorScheme.onBackground)
             }
             IconButton(onClick = { viewModel.toggleAlbumGridColumns() }) {
-                Icon(Icons.Outlined.GridView, contentDescription = "Toggle album columns")
+                Icon(Icons.Outlined.GridView, contentDescription = "Toggle album columns", tint = MaterialTheme.colorScheme.onBackground)
             }
         }
 
@@ -422,7 +422,7 @@ private fun AlbumCard(
                             Text(
                                 text = "Custom",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.primary,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                             )
                         }
