@@ -94,41 +94,42 @@ Planned captures for `docs/screenshots/` once device QA completes:
 
 ## 5. Installation Instructions
 
-### Option A: Download Verified `v1.2.0` Debug APK (Testing)
+### Option A: Download Latest Verified `v1.2.0` Debug APK (Contrast Fix — Recommended)
 
-A verified debug APK built from `com.arisu.gallery` (`versionName 1.2.0`, `versionCode 3`) is hosted on an isolated binary branch for testing:
+The latest verified debug APK (`com.arisu.gallery`, `versionName 1.2.0`, `versionCode 3`) includes the global theme contrast, WCAG accent readability, and Settings `SettingsCard` layout fixes (confirmed on a physical Motorola device):
 
-- **Direct download:** [Gallery-v1.2.0-app-debug.apk](https://raw.githubusercontent.com/dhammaedition/gallery-app/release-binaries/v1.2.0-debug/Gallery-v1.2.0-app-debug.apk)
-- **File size:** `26,418,233` bytes
-- **SHA-256:** `f0fa6c396851f1b66f274f9a1615fbc9c8c240087db2fcd52ea8b22ed460be13`
+- **Direct download:** [Gallery-v1.2.0-contrast-fix-app-debug.apk](https://raw.githubusercontent.com/dhammaedition/gallery-app/release-binaries/v1.2.0-contrast-fix-debug/Gallery-v1.2.0-contrast-fix-app-debug.apk)
+- **File size:** `26,824,405` bytes
+- **SHA-256:** `b76c88f8b0d11755620b69ef0605429b5353af521b856a743d838c586e4ec997`
 - **Signing:** Android Debug key (for testing — not a signed production release)
 
 Verify integrity after downloading:
 
 ```bash
-sha256sum Gallery-v1.2.0-app-debug.apk
-# Expected: f0fa6c396851f1b66f274f9a1615fbc9c8c240087db2fcd52ea8b22ed460be13
+sha256sum Gallery-v1.2.0-contrast-fix-app-debug.apk
+# Expected: b76c88f8b0d11755620b69ef0605429b5353af521b856a743d838c586e4ec997
 ```
 
 Install on Android:
-1. Open `Gallery-v1.2.0-app-debug.apk` from your Files app or Downloads.
+1. Open `Gallery-v1.2.0-contrast-fix-app-debug.apk` from your Files app or Downloads.
 2. Allow installation from that source if Android prompts you.
 3. Tap **Install**, launch **Gallery**, and choose your preferred media access level.
 
 Or install via ADB:
 
 ```bash
-adb install -r Gallery-v1.2.0-app-debug.apk
+adb install -r Gallery-v1.2.0-contrast-fix-app-debug.apk
 ```
 
 ### Option B: Unsigned Release APK / AAB
 
 Release outputs (`app-release-unsigned.apk` and `app-release.aab`) are R8-minified and resource-shrunk, and remain **unsigned** until signed with a legitimate release keystore. Unsigned APKs cannot be installed directly on Android without signing first.
 
-### Preserved Historical Pre-releases
+### Preserved Historical Pre-releases & Builds
 
-- **Gallery v1.0.0 Pre-release:** Available on [GitHub Releases](https://github.com/dhammaedition/gallery-app/releases/tag/v1.0.0) (preserved baseline).
+- **Original `v1.2.0` Debug Build (pre-contrast-fix):** Preserved on branch `release-binaries/v1.2.0-debug` ([Gallery-v1.2.0-app-debug.apk](https://raw.githubusercontent.com/dhammaedition/gallery-app/release-binaries/v1.2.0-debug/Gallery-v1.2.0-app-debug.apk), `26,418,233` bytes, SHA-256 `f0fa6c396851f1b66f274f9a1615fbc9c8c240087db2fcd52ea8b22ed460be13`).
 - **v1.1.0 Debug Binary Branch:** Preserved at branch `release-binaries/v1.1.0-debug`.
+- **Gallery v1.0.0 Pre-release:** Available on [GitHub Releases](https://github.com/dhammaedition/gallery-app/releases/tag/v1.0.0) (preserved baseline).
 
 ---
 

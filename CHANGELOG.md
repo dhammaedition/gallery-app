@@ -17,10 +17,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Changed
 - Unified application ID to `com.arisu.gallery` across debug and release builds (`versionCode 3`, `versionName "1.2.0"`).
-- Published verified testing debug APK (`Gallery-v1.2.0-app-debug.apk`, `26,418,233` bytes) to isolated orphan branch `release-binaries/v1.2.0-debug`.
+- Published initial testing debug APK (`Gallery-v1.2.0-app-debug.apk`, `26,418,233` bytes) to isolated orphan branch `release-binaries/v1.2.0-debug`.
+- Published verified contrast-fix debug APK (`Gallery-v1.2.0-contrast-fix-app-debug.apk`, `26,824,405` bytes, SHA-256 `b76c88f8…4ec997`) to isolated orphan branch `release-binaries/v1.2.0-contrast-fix-debug`.
 - Upgraded `.github/workflows/android-ci.yml` to verify zero forbidden permissions, check `package="com.arisu.gallery"`, build debug/release APKs and AAB, generate SHA-256 checksums, and upload artifacts.
 
 ### Fixed
+- **Global Theme Contrast & Settings Layout Overlap:** Provided root `LocalContentColor` in `GalleryTheme` and `GlassBackdropBox`, added WCAG 2.1 contrast helpers (`blendWith`, `contrastRatio`, `readableContentColorFor`, `ensureReadableAccentOn`) across all themes/presets/custom HEX accents, changed `SettingsCard` from `Box` to `Column` with `LocalContentColor`, updated selected chip/badge colours to `onPrimaryContainer`, and added `themeContrast_meetsWcagAcrossAllThemesBackgroundsAndAccents` (`26/26` unit tests passing).
 - **Startup Permission Flash:** Added synchronous permission resolution and `permissionResolved` guards across Photos, Albums, Timeline, and Discover to eliminate permission screen flashing on cold start.
 
 ## [1.1.0] - 2026-12-31 (Branch: `feature/amoled-purple-redesign`)
