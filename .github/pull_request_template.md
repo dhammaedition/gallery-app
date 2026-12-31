@@ -8,13 +8,14 @@ Closes #
 - 
 
 ## Offline & Privacy Checklist
-- [ ] No `INTERNET` or `ACCESS_NETWORK_STATE` permission introduced.
+- [ ] No `INTERNET`, `ACCESS_NETWORK_STATE`, or `MANAGE_EXTERNAL_STORAGE` permission introduced.
 - [ ] No analytics, ads, cloud SDKs, or secrets committed.
+- [ ] Application ID remains `com.arisu.gallery`.
 - [ ] Originals are never silently overwritten.
 - [ ] Heavy work stays off the main thread.
 
 ## Verification
-- [ ] `./gradlew :app:testDebugUnitTest` passed
-- [ ] `./gradlew :app:lintDebug` passed (`0` errors)
-- [ ] `./gradlew :app:assembleDebug` succeeded
+- [ ] `./gradlew testDebugUnitTest` passed
+- [ ] `./gradlew lintDebug` passed (`0` errors)
+- [ ] `./gradlew assembleDebug assembleRelease bundleRelease` succeeded
 - [ ] Physical device tested (device / Android version):

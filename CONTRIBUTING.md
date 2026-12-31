@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for your interest in **Gallery**. Because this is currently a **private** repository under development with no public licence selected yet, contributions are limited to authorized collaborators.
+Thank you for your interest in **Gallery**. Original source code in this repository is licensed under the **[Apache License 2.0](LICENSE)** (`Copyright 2026 ARISU (dhammaedition)`). Contributions are welcome via pull request.
 
 ## Development Workflow
 
@@ -8,7 +8,7 @@ Thank you for your interest in **Gallery**. Because this is currently a **privat
    ```bash
    git checkout -b fix/short-description
    ```
-2. Keep changes minimal, modular, and aligned with the existing MVVM + Repository architecture and Material 3 AMOLED design system.
+2. Keep changes minimal, modular, and aligned with the existing MVVM + Repository architecture and Material 3 Liquid Glass / AMOLED design system.
 3. Preserve offline-first privacy guarantees:
    - Never add `INTERNET` or `ACCESS_NETWORK_STATE` permissions.
    - Never introduce analytics, ad SDKs, cloud storage, or account requirements.

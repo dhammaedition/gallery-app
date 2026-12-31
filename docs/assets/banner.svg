@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="Gallery — Offline Android Gallery">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14102E"/>
+      <stop offset="52%" stop-color="#0B0F1E"/>
+      <stop offset="100%" stop-color="#071B26"/>
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="16%" cy="35%" r="48%">
+      <stop offset="0%" stop-color="#8B7CFF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#8B7CFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRight" cx="88%" cy="68%" r="42%">
+      <stop offset="0%" stop-color="#67E8F9" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#67E8F9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="backCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="100%" stop-color="#8B7CFF"/>
+    </linearGradient>
+    <linearGradient id="frontCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#282058"/>
+      <stop offset="58%" stop-color="#152A4A"/>
+      <stop offset="100%" stop-color="#0F3D4B"/>
+    </linearGradient>
+    <linearGradient id="sunOrb" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4B5"/>
+      <stop offset="100%" stop-color="#FB7185"/>
+    </linearGradient>
+    <linearGradient id="ridgeFront" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3F4FF"/>
+      <stop offset="55%" stop-color="#A5B4FC"/>
+      <stop offset="100%" stop-color="#67E8F9"/>
+    </linearGradient>
+    <linearGradient id="borderGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#8B7CFF" stop-opacity="0.14"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base rounded banner frame -->
+  <rect x="0" y="0" width="1280" height="320" rx="28" fill="url(#bgGrad)"/>
+  <rect x="0" y="0" width="1280" height="320" rx="28" fill="url(#glowLeft)"/>
+  <rect x="0" y="0" width="1280" height="320" rx="28" fill="url(#glowRight)"/>
+  <rect x="1" y="1" width="1278" height="318" rx="27" fill="none" stroke="url(#borderGlow)" stroke-width="1.5"/>
+
+  <!-- Subtle frosted icon tile matching launcher emblem -->
+  <g transform="translate(88, 72)">
+    <rect x="0" y="0" width="176" height="176" rx="40" fill="#12131F" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.4"/>
+    <g transform="translate(22, 22) scale(1.22)">
+      <g transform="rotate(-9 54 54)">
+        <rect x="29" y="28" width="48" height="48" rx="7" fill="url(#backCard)" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.2"/>
+      </g>
+      <rect x="31" y="32" width="50" height="48" rx="8" fill="url(#frontCard)" stroke="#FFFFFF" stroke-opacity="0.92" stroke-width="1.8"/>
+      <circle cx="65.5" cy="43" r="5.5" fill="url(#sunOrb)"/>
+      <path d="M31.9,72 L45.5,56.5 Q47,54.8 48.6,56.4 L58,66 L66.5,57.8 Q68,56.2 69.7,57.8 L80.1,70.5 A7,7 0 0,1 73,79.1 H39 A7,7 0 0,1 31.9,72 Z" fill="#8B7CFF" fill-opacity="0.6"/>
+      <path d="M32.4,73.5 L49,54.2 Q50.8,52.2 52.8,54.1 L68,69.8 L74.2,63.5 Q75.8,61.8 77.6,63.6 L80.1,68.8 A7.2,7.2 0 0,1 73,79.1 H39 A7.1,7.1 0 0,1 32.4,73.5 Z" fill="url(#ridgeFront)"/>
+    </g>
+  </g>
+
+  <!-- Title & metadata -->
+  <g transform="translate(310, 118)">
+    <text x="0" y="0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="68" font-weight="700" fill="#F6F7FB" letter-spacing="-1.5">Gallery</text>
+    <text x="0" y="42" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#B5B9CC">Privacy-focused, fully offline Android photo &amp; video gallery</text>
+    <g transform="translate(0, 68)">
+      <rect x="0" y="0" width="136" height="32" rx="16" fill="#8B7CFF" fill-opacity="0.20" stroke="#8B7CFF" stroke-opacity="0.48" stroke-width="1"/>
+      <text x="68" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="600" fill="#DCD3FF">v1.2.0 · API 26–35</text>
+
+      <rect x="148" y="0" width="176" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+      <text x="236" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="500" fill="#E4E7F0">com.arisu.gallery</text>
+
+      <rect x="336" y="0" width="150" height="32" rx="16" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-opacity="0.42" stroke-width="1"/>
+      <text x="411" y="21" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#A7F3D0">Zero Internet</text>
+
+      <rect x="498" y="0" width="134" height="32" rx="16" fill="#67E8F9" fill-opacity="0.14" stroke="#67E8F9" stroke-opacity="0.40" stroke-width="1"/>
+      <text x="565" y="21" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#CFFAFE">Apache 2.0</text>
+    </g>
+  </g>
+</svg>

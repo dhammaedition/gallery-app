@@ -1,14 +1,210 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Gallery</string>
-    <string name="tagline">YOUR MEMORIES. YOUR SPACE.</string>
-    <string name="developer_name">Amit Rao</string>
-    <string name="developer_designation">Independent Android Developer</string>
-    <string name="developer_description">An independent developer passionate about Android applications, software development, modern UI/UX design and technology.</string>
-    <string name="footer_designed">Designed &amp; Developed by Amit Rao</string>
-    <string name="footer_made_in">Made with care in India.</string>
-    <string name="footer_copyright">© 2026 Amit Rao. All rights reserved.</string>
+    <!-- Non-translatable brand & handle -->
+    <string name="app_name" translatable="false">Gallery</string>
+    <string name="tagline" translatable="false">YOUR MEMORIES. YOUR SPACE.</string>
+    <string name="developer_name" translatable="false">ARISU</string>
+    <string name="developer_brand" translatable="false">dhammaedition</string>
+    <string name="developer_instagram_handle" translatable="false">@dhammaedition</string>
+    <string name="widget_refresh_symbol" translatable="false">↻</string>
+
+    <!-- Localized developer attribution & footer -->
+    <string name="developer_role">Developer</string>
+    <string name="developer_designation">Developer &amp; UI/UX Designer</string>
+    <string name="developer_instagram_label">Instagram:</string>
+    <string name="developer_description">Building thoughtful digital experiences through software development, interface design and Android customization. Focused on clean aesthetics, usability, privacy and meaningful technology.</string>
+    <string name="footer_designed">Designed &amp; Developed by ARISU</string>
+    <string name="footer_brand_line" translatable="false">dhammaedition</string>
+    <string name="footer_copyright">© 2026 ARISU • dhammaedition. All rights reserved.</string>
+
+    <!-- Widget -->
     <string name="widget_name">Gallery Memories</string>
     <string name="widget_description">Displays a favourite or recent photo from your offline Gallery.</string>
-    <string name="widget_refresh_symbol">↻</string>
+
+    <!-- Navigation & Core Filters -->
+    <string name="nav_photos">Photos</string>
+    <string name="nav_albums">Albums</string>
+    <string name="nav_timeline">Timeline</string>
+    <string name="nav_settings">Settings</string>
+    <string name="filter_all">All</string>
+    <string name="filter_photos">Photos</string>
+    <string name="filter_videos">Videos</string>
+    <string name="filter_favourites">Favourites</string>
+    <string name="filter_recent">Recent</string>
+    <string name="action_search">Search</string>
+
+    <!-- Common actions & labels -->
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_clear_cache">Clear Cache</string>
+    <string name="action_clear_temp">Clear Temp</string>
+    <string name="action_allow_media">Allow Media Access</string>
+    <string name="action_create_album">Create album</string>
+    <string name="action_more_options">More options</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_sort">Sort</string>
+    <string name="action_grid_columns">Grid columns</string>
+    <string name="action_discover_tools">Discover &amp; Tools</string>
+    <string name="action_private_vault">Private Vault</string>
+    <string name="action_hidden_excluded">Excluded / Hidden</string>
+    <string name="action_recently_deleted">Recently Deleted</string>
+    <string name="label_system">System</string>
+    <string name="label_auto">Auto</string>
+    <string name="label_light">Light</string>
+    <string name="label_amoled">AMOLED</string>
+    <string name="label_compact">Compact</string>
+    <string name="label_comfortable">Comfortable</string>
+    <string name="label_portrait">Portrait</string>
+    <string name="label_landscape">Landscape</string>
+    <string name="label_english" translatable="false">English</string>
+    <string name="label_hindi" translatable="false">हिन्दी</string>
+
+    <!-- Settings sections -->
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_section_gallery">Gallery</string>
+    <string name="settings_section_viewer">Photo Viewer</string>
+    <string name="settings_section_privacy">Privacy &amp; Security</string>
+    <string name="settings_section_storage">Storage &amp; Cache</string>
+    <string name="settings_section_performance">Performance</string>
+    <string name="settings_section_about">About</string>
+
+    <!-- Settings: Appearance -->
+    <string name="settings_theme">Theme</string>
+    <string name="settings_accent_colour_fmt">Accent colour (%1$s)</string>
+    <string name="settings_grid_columns">Grid columns</string>
+    <string name="settings_corner_radius_fmt">Thumbnail corner radius: %1$d dp</string>
+    <string name="settings_grid_spacing">Grid spacing</string>
+    <string name="settings_app_language">App language</string>
+    <string name="settings_language_note">English is the default language. Hindi translates navigation, Settings, About, dialogs, and core screens.</string>
+
+    <!-- Settings: Gallery -->
+    <string name="settings_date_grouping">Date grouping</string>
+    <string name="settings_date_grouping_sub">Group photos under Today, Yesterday, and dates</string>
+    <string name="settings_default_sorting">Default sorting</string>
+    <string name="settings_show_videos">Show videos in Photos</string>
+    <string name="settings_show_videos_sub">Include video clips on the main Photos feed</string>
+    <string name="settings_show_screenshots">Show screenshots in Photos</string>
+    <string name="settings_show_screenshots_sub">Toggle screenshots visibility without deleting files</string>
+    <string name="settings_video_badges">Video duration badges</string>
+    <string name="settings_video_badges_sub">Show clip length on video thumbnails</string>
+    <string name="settings_show_filenames">Show filenames on grid</string>
+    <string name="settings_show_filenames_sub">Overlay file names on thumbnails</string>
+    <string name="settings_default_landing">Default landing screen</string>
+    <string name="settings_album_exclusions">Album exclusions</string>
+    <string name="settings_album_exclusions_sub">Exclude folders from browsing (keeps files intact)</string>
+
+    <!-- Settings: Viewer -->
+    <string name="settings_viewer_pinch">Pinch-to-zoom</string>
+    <string name="settings_viewer_pinch_sub">Allow two-finger zoom inside full-screen viewer</string>
+    <string name="settings_viewer_double_tap">Double-tap zoom</string>
+    <string name="settings_viewer_double_tap_sub">Toggle zoom by double-tapping a photo</string>
+    <string name="settings_viewer_immersive">Immersive mode</string>
+    <string name="settings_viewer_immersive_sub">Hide system bars when viewer controls are hidden</string>
+    <string name="settings_viewer_info_overlay">Show image info overlay</string>
+    <string name="settings_viewer_info_overlay_sub">Display resolution, size &amp; album pill in viewer</string>
+    <string name="settings_viewer_rotation">Viewer screen rotation</string>
+
+    <!-- Settings: Privacy & Security -->
+    <string name="settings_private_vault">Private Vault (AES-256-GCM)</string>
+    <string name="settings_private_vault_sub">Hardware-backed Keystore encryption for sensitive media</string>
+    <string name="settings_biometric_unlock">Biometric unlock</string>
+    <string name="settings_biometric_unlock_sub">Allow fingerprint or face unlock for Private Vault</string>
+    <string name="settings_vault_autolock_fmt">Vault auto-lock: %1$ds</string>
+    <string name="settings_hidden_albums">Hidden / Excluded Albums</string>
+    <string name="settings_hidden_albums_sub">Hide folders from normal browsing</string>
+    <string name="settings_hidden_warning">Hiding or excluding a folder only removes it from Gallery browsing — it does NOT encrypt or hide files from other apps. Use Private Vault for real AES-256-GCM encryption.</string>
+
+    <!-- Settings: Storage & Cache -->
+    <string name="settings_storage_analyser">Storage analyser</string>
+    <string name="settings_storage_analyser_sub">Breakdown of device photos, videos &amp; largest folders</string>
+    <string name="settings_clear_thumb">Clear thumbnail cache</string>
+    <string name="settings_clear_thumb_sub_fmt">Cached previews: %1$s (safe — keeps originals)</string>
+    <string name="settings_clear_temp">Clear temporary cache</string>
+    <string name="settings_clear_temp_sub_fmt">Temp previews/exports: %1$s (app data: %2$s)</string>
+    <string name="settings_export_backup">Export settings backup</string>
+    <string name="settings_export_backup_sub">Save preferences locally as JSON</string>
+    <string name="settings_restore_backup">Restore settings backup</string>
+    <string name="settings_restore_backup_sub">Load a previously exported JSON backup</string>
+    <string name="dialog_clear_thumb_title">Clear thumbnail cache?</string>
+    <string name="dialog_clear_thumb_msg_fmt">Cached previews (%1$s) will be regenerated automatically as you browse. Your original photos and videos will NOT be affected.</string>
+    <string name="dialog_clear_temp_title">Clear temporary cache?</string>
+    <string name="dialog_clear_temp_msg_fmt">Removes temporary decrypted previews and export scratch files (%1$s). Original media and encrypted Private Vault files are untouched.</string>
+    <string name="msg_thumb_cleared_fmt">Cleared %1$s of thumbnail cache</string>
+    <string name="msg_temp_cleared_fmt">Cleared %1$s of temp cache</string>
+    <string name="msg_backup_exported">Settings backup exported</string>
+    <string name="msg_backup_restored">Settings restored successfully</string>
+    <string name="msg_backup_invalid">Invalid Gallery backup file</string>
+    <string name="msg_export_failed">Export failed</string>
+    <string name="msg_import_failed">Import failed</string>
+
+    <!-- Settings: Performance -->
+    <string name="settings_hq_thumbs">High-resolution thumbnails</string>
+    <string name="settings_hq_thumbs_sub">Sharper OLED previews (uses more memory)</string>
+    <string name="settings_pinch_grid">Pinch-to-zoom grid</string>
+    <string name="settings_pinch_grid_sub">Change column count with two fingers in Photos</string>
+    <string name="settings_animations">Smooth animations</string>
+    <string name="settings_animations_sub">Subtle transitions and crossfades</string>
+    <string name="settings_haptics">Haptic feedback</string>
+    <string name="settings_haptics_sub">Tactile response during multi-selection</string>
+    <string name="settings_discover_utils">Discover &amp; offline utilities</string>
+    <string name="settings_discover_utils_sub">Duplicates, Collage, Compress, Colour Picker &amp; Local collections</string>
+
+    <!-- Settings: About link -->
+    <string name="settings_about_gallery">About Gallery</string>
+
+    <!-- Hidden Albums screen -->
+    <string name="hidden_albums_title">Excluded / Hidden Albums</string>
+    <string name="hidden_albums_empty_title">No excluded albums</string>
+    <string name="hidden_albums_empty_sub">Albums you hide or exclude from normal browsing will appear here so you can restore them anytime.</string>
+    <string name="action_unhide">Restore to Gallery</string>
+
+    <!-- About & Licences screens -->
+    <string name="about_title">About</string>
+    <string name="about_version_fmt">Version %1$s (Build %2$d)</string>
+    <string name="about_whats_new">What\'s New</string>
+    <string name="about_whats_new_sub_fmt">Highlights in v%1$s</string>
+    <string name="about_changelog">Changelog</string>
+    <string name="about_changelog_sub">Release history (v1.2.0, v1.1.0 &amp; v1.0.0)</string>
+    <string name="about_github">GitHub repository</string>
+    <string name="about_report_issue">Report an issue</string>
+    <string name="about_report_issue_sub">Open an issue on GitHub</string>
+    <string name="about_privacy_policy">Privacy policy</string>
+    <string name="about_privacy_policy_sub" formatted="false">100% offline • Zero data collection</string>
+    <string name="about_third_party">Third-party acknowledgements</string>
+    <string name="about_third_party_sub">Open-source licences for included libraries</string>
+    <string name="about_external_link">External Link</string>
+    <string name="about_external_link_msg_fmt">Open this URL in your browser:\n%1$s</string>
+    <string name="about_unlicensed_notice">Original source code is licensed under the Apache License 2.0. Third-party dependencies remain under their respective licences.</string>
+    <string name="about_whats_new_body">• Unified application ID: com.arisu.gallery\n• Liquid Glass redesign with AMOLED &amp; colourful accent presets\n• Redesigned frosted-glass adaptive &amp; monochrome launcher icon\n• Fixed startup permission screen flash with synchronous state resolution\n• Expanded customization: custom hex accent, glass opacity, blur (Android 12+), background &amp; album styles, nav styles, and local typography with live preview\n• Photo Editor upgrades: Exposure, Highlights, Shadows, Warmth, Tint, Hue, Grayscale, Blur, Vignette, Watermark, Undo/Redo, and JPEG/PNG/WEBP export\n• Video Player upgrades: Picture-in-Picture, orientation toggle, and frame stepping\n• Folder pinning, Camera &amp; Downloads collections, optional App Lock, and offline Updates link\n• Apache License 2.0 added for original project source code</string>
+    <string name="about_changelog_body">v1.2.0 — Liquid Glass Redesign &amp; Feature Expansion\n• Unified package ID (com.arisu.gallery), Liquid Glass theme &amp; customization centre, new launcher icon, startup permission flash fix, expanded offline Photo Editor, Video PiP/frame step, folder pinning, Camera/Downloads collections, optional App Lock, and Apache License 2.0.\n\nv1.1.0 — AMOLED Purple Redesign &amp; Localization\n• Design token system, Timeline tab, categorized Settings, recent searches, cache clearing, viewer info/Open With, and Hindi localization.\n\nv1.0.0 — Initial Pre-release\n• Offline MediaStore gallery, Albums, Discover, Photo Viewer, Media3 ExoPlayer, Photo Editor, AES-256-GCM Private Vault, Trash, Utilities, and Widget.</string>
+    <string name="about_privacy_body">Gallery operates strictly offline on your Android device.\n\n• Zero internet permission — explicitly removed in AndroidManifest.xml.\n• Zero analytics, telemetry, tracking, accounts, or ad SDKs.\n• Zero cloud uploads.\n• All favourites, albums, settings, recent searches, duplicate hashes, and encrypted Private Vault files are stored solely on-device.</string>
+    <string name="licenses_title">Third-party Acknowledgements</string>
+
+    <!-- Core screen empty states & headers -->
+    <string name="empty_photos_title">No media yet</string>
+    <string name="empty_favourites_title">No favourites yet</string>
+    <string name="empty_videos_title">No videos found</string>
+    <string name="empty_recent_title">No recent media</string>
+    <string name="empty_albums_title">No albums found</string>
+    <string name="empty_albums_sub">Create a custom album or add photos to folders on your device.</string>
+    <string name="empty_timeline_title">No timeline items yet</string>
+    <string name="empty_timeline_sub">Photos and videos will be organized chronologically by month and day using their actual metadata.</string>
+    <string name="discover_title">Discover</string>
+    <string name="trash_title">Recently Deleted</string>
+    <string name="vault_title">Private Vault</string>
+    <string name="tools_title">Image Tools</string>
+    <string name="collage_title">Collage Maker</string>
+    <string name="color_picker_title">Colour Picker</string>
+    <string name="duplicates_title">Duplicate &amp; Similar</string>
+    <string name="calendar_title">Calendar Timeline</string>
+    <string name="storage_title">Storage Analyser</string>
+    <string name="search_empty_title">Search your local library</string>
+    <string name="search_empty_sub" formatted="false">Matches filenames, album names, media types, and available date metadata — 100% offline.</string>
+    <string name="search_no_results_title">No matching media</string>
+    <string name="search_no_results_sub">Try another filename, folder name, media type, or date.</string>
+    <string name="search_recent_title">Recent searches</string>
+    <string name="search_clear_all">Clear all</string>
 </resources>

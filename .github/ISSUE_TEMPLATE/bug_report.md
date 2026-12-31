@@ -20,8 +20,8 @@ What should have happened?
 What actually happened? (Attach screenshots or redacted logcat if helpful — never attach private photos or secrets.)
 
 ## Environment
-- Gallery version / build: (e.g., `v1.0.0` debug)
+- Gallery version / build: (e.g., `v1.2.0` / `versionCode 3`)
 - Device model: (e.g., Motorola Edge 60 Fusion)
 - Android version: (e.g., Android 15 / API 35)
 - Media permission mode: Full / Selected photos only / Denied
-- Theme mode: AMOLED Dark / Light / System Default
+- Theme mode: AMOLED / Dark / Light / System

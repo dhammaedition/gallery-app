@@ -2,7 +2,7 @@ name: Android CI
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "feature/*"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   build-and-verify:
-    name: Unit Tests, Lint & Debug APK
+    name: Test, Lint & Build (Debug/Release/AAB)
     runs-on: ubuntu-latest
 
     steps:
@@ -35,20 +35,35 @@ jobs:
       - name: Ensure gradlew is executable
         run: chmod +x gradlew
 
-      - name: Run unit tests, Android Lint, and build debug APK
-        run: ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --stacktrace
+      - name: Run unit tests, Lint, Debug APK, Release APK & Release AAB
+        run: ./gradlew testDebugUnitTest lintDebug assembleDebug assembleRelease bundleRelease --stacktrace
 
-      - name: Verify no network permissions in merged manifest
+      - name: Verify zero network permissions & expected package ID
         run: |
           MANIFEST="app/build/intermediates/merged_manifests/debug/processDebugManifest/AndroidManifest.xml"
-          if grep -qE 'android\.permission\.(INTERNET|ACCESS_NETWORK_STATE)' "$MANIFEST"; then
-            echo "ERROR: Unexpected network permission found in merged manifest!"
-            grep -E 'android\.permission\.(INTERNET|ACCESS_NETWORK_STATE)' "$MANIFEST"
+          if grep -qE 'android\.permission\.(INTERNET|ACCESS_NETWORK_STATE|MANAGE_EXTERNAL_STORAGE)' "$MANIFEST"; then
+            echo "ERROR: Unexpected permission found in merged manifest!"
+            grep -E 'android\.permission\.(INTERNET|ACCESS_NETWORK_STATE|MANAGE_EXTERNAL_STORAGE)' "$MANIFEST"
             exit 1
           fi
-          echo "OK: Merged manifest has zero network permissions."
+          if ! grep -q 'package="com.arisu.gallery"' "$MANIFEST"; then
+            echo "ERROR: Expected package=\"com.arisu.gallery\" in merged manifest!"
+            grep 'package=' "$MANIFEST" | head -n 5
+            exit 1
+          fi
+          echo "OK: Zero forbidden permissions and package=com.arisu.gallery verified."
 
-      - name: Upload test & lint reports
+      - name: Generate SHA-256 checksums
+        run: |
+          mkdir -p dist-checksums
+          sha256sum \
+            app/build/outputs/apk/debug/app-debug.apk \
+            app/build/outputs/apk/release/app-release-unsigned.apk \
+            app/build/outputs/bundle/release/app-release.aab \
+            > dist-checksums/SHA256SUMS.txt
+          cat dist-checksums/SHA256SUMS.txt
+
+      - name: Upload verification reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -56,5 +71,17 @@ jobs:
           path: |
             app/build/reports/tests/testDebugUnitTest/
             app/build/reports/lint-results-debug.html
+            dist-checksums/SHA256SUMS.txt
           if-no-files-found: ignore
           retention-days: 14
+
+      - name: Upload build artifacts for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: gallery-build-artifacts
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/release/app-release-unsigned.apk
+            app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 7
