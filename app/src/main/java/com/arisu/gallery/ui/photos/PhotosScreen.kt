@@ -416,7 +416,7 @@ fun PhotosScreen(
                                     containerColor = com.arisu.gallery.core.theme.LiquidGlass.surfaceColor(elevated = false),
                                     labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                     selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                                    selectedLabelColor = MaterialTheme.colorScheme.primary
+                                    selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
                                 ),
                                 border = null
                             )

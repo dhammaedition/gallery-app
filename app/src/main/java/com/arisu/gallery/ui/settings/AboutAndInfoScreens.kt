@@ -125,10 +125,15 @@ fun AboutScreen(
             IconButton(onClick = onBack) {
                 Icon(
                     Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = stringResource(R.string.action_back)
+                    contentDescription = stringResource(R.string.action_back),
+                    tint = MaterialTheme.colorScheme.onBackground
                 )
             }
-            Text(stringResource(R.string.about_title), style = MaterialTheme.typography.titleLarge)
+            Text(
+                stringResource(R.string.about_title),
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onBackground
+            )
         }
 
         LazyColumn(
@@ -164,7 +169,7 @@ fun AboutScreen(
                                 Icon(
                                     imageVector = Icons.Outlined.PhotoLibrary,
                                     contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
+                                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
                                     modifier = Modifier.size(34.dp)
                                 )
                             }
@@ -173,7 +178,8 @@ fun AboutScreen(
                         Text(
                             text = stringResource(R.string.app_name),
                             style = MaterialTheme.typography.headlineSmall,
-                            fontWeight = FontWeight.SemiBold
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         Spacer(Modifier.height(4.dp))
                         Text(
@@ -199,7 +205,7 @@ fun AboutScreen(
                                     BuildConfig.VERSION_CODE
                                 ),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.primary,
+                                color = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
                             )
                         }
@@ -463,10 +469,15 @@ fun LicensesScreen(onBack: () -> Unit) {
             IconButton(onClick = onBack) {
                 Icon(
                     Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = stringResource(R.string.action_back)
+                    contentDescription = stringResource(R.string.action_back),
+                    tint = MaterialTheme.colorScheme.onBackground
                 )
             }
-            Text(stringResource(R.string.licenses_title), style = MaterialTheme.typography.titleLarge)
+            Text(
+                stringResource(R.string.licenses_title),
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onBackground
+            )
         }
 
         LazyColumn(
@@ -481,7 +492,11 @@ fun LicensesScreen(onBack: () -> Unit) {
                         .glassPanel(RoundedCornerShape(GalleryRadii.lg))
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
-                        Text(lib, style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            lib,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
                         Spacer(Modifier.height(4.dp))
                         Text(
                             license,
@@ -522,7 +537,11 @@ private fun AboutItemRow(
             )
             Spacer(Modifier.width(14.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text(title, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    title,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
                 Text(
                     subtitle,
                     style = MaterialTheme.typography.bodySmall,

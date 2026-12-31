@@ -133,7 +133,11 @@ class MainActivity : FragmentActivity() {
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(36.dp)
                             )
-                            Text("Gallery is locked", style = MaterialTheme.typography.titleLarge)
+                            Text(
+                                "Gallery is locked",
+                                style = MaterialTheme.typography.titleLarge,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
                             Text(
                                 "Enter your Private Vault PIN to continue.",
                                 style = MaterialTheme.typography.bodySmall,

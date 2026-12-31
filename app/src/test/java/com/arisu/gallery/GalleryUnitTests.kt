@@ -261,6 +261,79 @@ class GalleryUnitTests {
     }
 
     @Test
+    fun themeContrast_meetsWcagAcrossAllThemesBackgroundsAndAccents() {
+        // Check every dark/AMOLED background × every accent preset
+        for (nonAmoled in listOf(false, true)) {
+            for (bg in com.arisu.gallery.core.theme.BackgroundStyleOption.entries) {
+                for (accent in AccentColorOption.entries) {
+                    val scheme = com.arisu.gallery.core.theme.galleryDarkColorScheme(
+                        accent.darkPrimary,
+                        accent.darkSecondary,
+                        accent.darkContainer,
+                        bg,
+                        nonAmoled
+                    )
+                    assertTrue(
+                        "onBackground vs background failed for $bg / $accent",
+                        com.arisu.gallery.core.theme.contrastRatio(scheme.onBackground, scheme.background) >= 4.5f
+                    )
+                    assertTrue(
+                        "onSurface vs surface failed for $bg / $accent",
+                        com.arisu.gallery.core.theme.contrastRatio(scheme.onSurface, scheme.surface) >= 4.5f
+                    )
+                    assertTrue(
+                        "onSurfaceVariant vs surface failed for $bg / $accent",
+                        com.arisu.gallery.core.theme.contrastRatio(scheme.onSurfaceVariant, scheme.surface) >= 4.5f
+                    )
+                    assertTrue(
+                        "primary vs surface failed for $bg / $accent",
+                        com.arisu.gallery.core.theme.contrastRatio(scheme.primary, scheme.surface) >= 4.5f
+                    )
+                    assertTrue(
+                        "onPrimary vs primary failed for $bg / $accent",
+                        com.arisu.gallery.core.theme.contrastRatio(scheme.onPrimary, scheme.primary) >= 4.5f
+                    )
+                    assertTrue(
+                        "onPrimaryContainer vs primaryContainer failed for $bg / $accent",
+                        com.arisu.gallery.core.theme.contrastRatio(scheme.onPrimaryContainer, scheme.primaryContainer) >= 4.5f
+                    )
+                }
+            }
+        }
+
+        // Check Light theme across all accent presets
+        for (accent in AccentColorOption.entries) {
+            val scheme = com.arisu.gallery.core.theme.galleryLightColorScheme(accent.lightPrimary, accent.lightContainer)
+            assertTrue(com.arisu.gallery.core.theme.contrastRatio(scheme.onBackground, scheme.background) >= 4.5f)
+            assertTrue(com.arisu.gallery.core.theme.contrastRatio(scheme.onSurface, scheme.surface) >= 4.5f)
+            assertTrue(com.arisu.gallery.core.theme.contrastRatio(scheme.onSurfaceVariant, scheme.surface) >= 4.5f)
+            assertTrue(com.arisu.gallery.core.theme.contrastRatio(scheme.primary, scheme.surface) >= 4.5f)
+            assertTrue(com.arisu.gallery.core.theme.contrastRatio(scheme.onPrimary, scheme.primary) >= 4.5f)
+            assertTrue(com.arisu.gallery.core.theme.contrastRatio(scheme.onPrimaryContainer, scheme.primaryContainer) >= 4.5f)
+        }
+
+        // Extreme custom HEX colours must stay readable in both dark and light modes
+        for (hex in listOf("#000000", "#050505", "#FFFFFF", "#FACC15", "#1E3A8A", "#FF00FF")) {
+            val c = com.arisu.gallery.core.theme.parseHexColorOrDefault(hex)
+            val dark = com.arisu.gallery.core.theme.galleryDarkColorScheme(
+                c,
+                c,
+                com.arisu.gallery.core.theme.BrandPurpleContainer,
+                com.arisu.gallery.core.theme.BackgroundStyleOption.PURE_BLACK,
+                false
+            )
+            assertTrue("dark primary vs surface for $hex", com.arisu.gallery.core.theme.contrastRatio(dark.primary, dark.surface) >= 4.5f)
+            assertTrue("dark onPrimary vs primary for $hex", com.arisu.gallery.core.theme.contrastRatio(dark.onPrimary, dark.primary) >= 4.5f)
+            assertTrue("dark onPrimaryContainer for $hex", com.arisu.gallery.core.theme.contrastRatio(dark.onPrimaryContainer, dark.primaryContainer) >= 4.5f)
+
+            val light = com.arisu.gallery.core.theme.galleryLightColorScheme(c, com.arisu.gallery.core.theme.LightSurfaceVariant)
+            assertTrue("light primary vs surface for $hex", com.arisu.gallery.core.theme.contrastRatio(light.primary, light.surface) >= 4.5f)
+            assertTrue("light onPrimary vs primary for $hex", com.arisu.gallery.core.theme.contrastRatio(light.onPrimary, light.primary) >= 4.5f)
+            assertTrue("light onPrimaryContainer for $hex", com.arisu.gallery.core.theme.contrastRatio(light.onPrimaryContainer, light.primaryContainer) >= 4.5f)
+        }
+    }
+
+    @Test
     fun localeHelper_normalizesLanguageAndLandingTabSafely() {
         val helper = com.arisu.gallery.core.common.AppLocaleHelper
         assertEquals("system", helper.normalizeLanguage(null))

@@ -13,6 +13,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -81,6 +82,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
@@ -91,6 +93,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -102,13 +105,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.arisu.gallery.BuildConfig
@@ -124,6 +127,7 @@ import com.arisu.gallery.core.theme.GallerySpacing
 import com.arisu.gallery.core.theme.LiquidGlass.glassPanel
 import com.arisu.gallery.core.theme.ThemeModeOption
 import com.arisu.gallery.core.theme.parseHexColorOrDefault
+import com.arisu.gallery.core.theme.readableContentColorFor
 import com.arisu.gallery.data.model.AppSettings
 import com.arisu.gallery.data.model.MediaSortOrder
 import com.arisu.gallery.data.repository.GalleryRepository
@@ -443,7 +447,7 @@ fun SettingsScreen(
                                             .border(
                                                 width = if (selected) 2.5.dp else 1.dp,
                                                 color = if (selected) MaterialTheme.colorScheme.onBackground
-                                                else Color.White.copy(alpha = 0.2f),
+                                                else MaterialTheme.colorScheme.outline.copy(alpha = 0.65f),
                                                 shape = CircleShape
                                             )
                                             .clickable {
@@ -459,7 +463,7 @@ fun SettingsScreen(
                                             Icon(
                                                 Icons.Filled.Check,
                                                 contentDescription = accent.label,
-                                                tint = if (swatchColor.luminance() > 0.55f) Color.Black else Color.White,
+                                                tint = readableContentColorFor(swatchColor),
                                                 modifier = Modifier.size(18.dp)
                                             )
                                         }
@@ -501,7 +505,7 @@ fun SettingsScreen(
                                             Text(
                                                 text = bg.label,
                                                 style = MaterialTheme.typography.labelMedium,
-                                                color = if (selected) MaterialTheme.colorScheme.primary
+                                                color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer
                                                 else MaterialTheme.colorScheme.onSurfaceVariant
                                             )
                                         }
@@ -1090,10 +1094,18 @@ fun SettingsScreen(
 
 @Composable
 private fun OptionLabelRow(icon: ImageVector, label: String) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
         Icon(icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(GallerySpacing.sm))
-        Text(label, style = MaterialTheme.typography.titleMedium)
+        Text(
+            text = label,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f)
+        )
     }
 }
 
@@ -1111,7 +1123,7 @@ private fun SegmentedOptionRow(
             val selected = key == selectedKey
             Surface(
                 color = if (selected) MaterialTheme.colorScheme.primaryContainer
-                else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f),
+                else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.72f),
                 shape = RoundedCornerShape(GalleryRadii.md),
                 modifier = Modifier
                     .weight(1f)
@@ -1123,11 +1135,12 @@ private fun SegmentedOptionRow(
                     style = MaterialTheme.typography.labelMedium,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
-                    color = if (selected) MaterialTheme.colorScheme.primary
+                    overflow = TextOverflow.Ellipsis,
+                    color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer
                     else MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 10.dp, horizontal = 4.dp)
+                        .padding(vertical = 10.dp, horizontal = 6.dp)
                 )
             }
         }
@@ -1156,9 +1169,17 @@ fun HiddenAlbumsScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
+                Icon(
+                    Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = stringResource(R.string.action_back),
+                    tint = MaterialTheme.colorScheme.onBackground
+                )
             }
-            Text(stringResource(R.string.hidden_albums_title), style = MaterialTheme.typography.titleLarge)
+            Text(
+                stringResource(R.string.hidden_albums_title),
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onBackground
+            )
         }
 
         Box(
@@ -1207,7 +1228,11 @@ fun HiddenAlbumsScreen(
                             )
                             Spacer(Modifier.width(12.dp))
                             Column(modifier = Modifier.weight(1f)) {
-                                Text(album.name, style = MaterialTheme.typography.titleMedium)
+                                Text(
+                                    album.name,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
                                 Text(
                                     "${album.itemCount} items",
                                     style = MaterialTheme.typography.bodySmall,
@@ -1243,13 +1268,14 @@ private fun SettingsSectionHeader(text: String) {
 }
 
 @Composable
-private fun SettingsCard(content: @Composable () -> Unit) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .glassPanel(RoundedCornerShape(GalleryRadii.xl))
-    ) {
-        content()
+private fun SettingsCard(content: @Composable ColumnScope.() -> Unit) {
+    CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .glassPanel(RoundedCornerShape(GalleryRadii.xl)),
+            content = content
+        )
     }
 }
 
@@ -1279,9 +1305,13 @@ private fun SettingsSwitchRow(
         Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
         Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
             Text(
-                subtitle,
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = subtitle,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -1309,9 +1339,13 @@ private fun SettingsLinkRow(
         Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
         Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
             Text(
-                subtitle,
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = subtitle,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

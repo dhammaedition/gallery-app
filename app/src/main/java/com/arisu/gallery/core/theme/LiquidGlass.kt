@@ -7,8 +7,10 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
@@ -62,12 +64,12 @@ object LiquidGlass {
             "elevated" -> if (elevated) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surface
             else -> {
                 val baseAlpha = if (cfg.isDark) {
-                    (if (elevated) 0.72f else 0.56f) * (0.65f + 0.35f * cfg.glassIntensity)
+                    (if (elevated) 0.78f else 0.66f) * (0.65f + 0.35f * cfg.glassIntensity)
                 } else {
-                    (if (elevated) 0.86f else 0.74f) * (0.72f + 0.28f * cfg.glassIntensity)
+                    (if (elevated) 0.88f else 0.78f) * (0.72f + 0.28f * cfg.glassIntensity)
                 }
                 val baseColor = if (elevated) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surface
-                baseColor.copy(alpha = baseAlpha.coerceIn(0.32f, 0.94f))
+                baseColor.copy(alpha = baseAlpha.coerceIn(0.40f, 0.94f))
             }
         }
     }
@@ -117,20 +119,23 @@ fun GlassBackdropBox(
 ) {
     val cfg = LocalGlassConfig.current
     val base = MaterialTheme.colorScheme.background
-    Box(
-        modifier = modifier
-            .background(base)
-    ) {
-        if (cfg.gradientEnabled) {
-            with(LiquidGlass) {
-                Box(
-                    modifier = Modifier
-                        .matchParentSize()
-                        .ambientBlurIfSupported(cfg.blurIntensityDp)
-                        .background(ambientBackdropBrush())
-                )
+    val onBg = MaterialTheme.colorScheme.onBackground
+    CompositionLocalProvider(LocalContentColor provides onBg) {
+        Box(
+            modifier = modifier
+                .background(base)
+        ) {
+            if (cfg.gradientEnabled) {
+                with(LiquidGlass) {
+                    Box(
+                        modifier = Modifier
+                            .matchParentSize()
+                            .ambientBlurIfSupported(cfg.blurIntensityDp)
+                            .background(ambientBackdropBrush())
+                    )
+                }
             }
+            content()
         }
-        content()
     }
 }

@@ -3,6 +3,7 @@ package com.arisu.gallery.core.theme
 import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -51,13 +52,22 @@ fun galleryDarkColorScheme(
     val surface = if (bg == AmoledBlack) DarkSurface else bg.copy(alpha = 1f).blendWith(Color.White, 0.06f)
     val elevated = if (bg == AmoledBlack) DarkSurfaceElevated else bg.blendWith(Color.White, 0.11f)
     val highest = if (bg == AmoledBlack) DarkSurfaceContainerHigh else bg.blendWith(Color.White, 0.15f)
+    val readablePrimary = ensureReadableAccentOn(accentPrimary, surface, minRatio = 4.5f)
+    val readableSecondary = ensureReadableAccentOn(accentSecondary, surface, minRatio = 4.5f)
+    val readableOnPrimary = readableContentColorFor(readablePrimary, darkInk = Color(0xFF0D0B18), lightInk = Color.White)
+    val readableOnSecondary = readableContentColorFor(readableSecondary, darkInk = Color(0xFF07131A), lightInk = Color.White)
+    val readableOnContainer = ensureReadableAccentOn(
+        accentPrimary.blendWith(Color.White, 0.48f),
+        accentContainer,
+        minRatio = 4.5f
+    )
     return darkColorScheme(
-        primary = accentPrimary,
-        onPrimary = Color(0xFF0D0B18),
+        primary = readablePrimary,
+        onPrimary = readableOnPrimary,
         primaryContainer = accentContainer,
-        onPrimaryContainer = accentPrimary.blendWith(Color.White, 0.45f),
-        secondary = accentSecondary,
-        onSecondary = Color(0xFF07131A),
+        onPrimaryContainer = readableOnContainer,
+        secondary = readableSecondary,
+        onSecondary = readableOnSecondary,
         secondaryContainer = elevated,
         onSecondaryContainer = DarkTextPrimary,
         tertiary = FavouriteRose,
@@ -76,52 +86,47 @@ fun galleryDarkColorScheme(
         outline = DarkOutline,
         outlineVariant = DarkOutlineVariant,
         error = DestructiveRed,
-        onError = Color(0xFF2B0710),
+        onError = readableContentColorFor(DestructiveRed, darkInk = Color(0xFF2B0710), lightInk = Color.White),
         errorContainer = Color(0xFF39151E),
-        onErrorContainer = DestructiveRed
+        onErrorContainer = ensureReadableAccentOn(DestructiveRed, Color(0xFF39151E), minRatio = 4.5f)
     )
 }
 
 fun galleryLightColorScheme(
     accentPrimary: Color,
     accentContainer: Color
-): ColorScheme = lightColorScheme(
-    primary = accentPrimary,
-    onPrimary = Color.White,
-    primaryContainer = accentContainer,
-    onPrimaryContainer = accentPrimary,
-    secondary = accentPrimary.copy(alpha = 0.85f),
-    onSecondary = Color.White,
-    secondaryContainer = LightSurfaceVariant,
-    onSecondaryContainer = LightTextPrimary,
-    tertiary = FavouriteRose,
-    onTertiary = Color.White,
-    background = LightBackground,
-    onBackground = LightTextPrimary,
-    surface = LightSurface,
-    onSurface = LightTextPrimary,
-    surfaceVariant = LightSurfaceVariant,
-    onSurfaceVariant = LightTextSecondary,
-    surfaceContainerLowest = LightSurface,
-    surfaceContainerLow = LightBackground,
-    surfaceContainer = LightSurface,
-    surfaceContainerHigh = LightSurfaceVariant,
-    surfaceContainerHighest = LightSurfaceContainerHigh,
-    outline = LightOutline,
-    outlineVariant = LightOutlineVariant,
-    error = DestructiveRedLight,
-    onError = Color.White,
-    errorContainer = Color(0xFFFDE8EC),
-    onErrorContainer = DestructiveRedLight
-)
-
-private fun Color.blendWith(other: Color, ratio: Float): Color {
-    val t = ratio.coerceIn(0f, 1f)
-    return Color(
-        red = red + (other.red - red) * t,
-        green = green + (other.green - green) * t,
-        blue = blue + (other.blue - blue) * t,
-        alpha = 1f
+): ColorScheme {
+    val readablePrimary = ensureReadableAccentOn(accentPrimary, LightSurface, minRatio = 4.5f)
+    val readableOnPrimary = readableContentColorFor(readablePrimary, darkInk = LightTextPrimary, lightInk = Color.White)
+    val readableOnContainer = ensureReadableAccentOn(readablePrimary, accentContainer, minRatio = 4.5f)
+    return lightColorScheme(
+        primary = readablePrimary,
+        onPrimary = readableOnPrimary,
+        primaryContainer = accentContainer,
+        onPrimaryContainer = readableOnContainer,
+        secondary = readablePrimary.copy(alpha = 0.88f),
+        onSecondary = readableOnPrimary,
+        secondaryContainer = LightSurfaceVariant,
+        onSecondaryContainer = LightTextPrimary,
+        tertiary = FavouriteRose,
+        onTertiary = readableContentColorFor(FavouriteRose, darkInk = LightTextPrimary, lightInk = Color.White),
+        background = LightBackground,
+        onBackground = LightTextPrimary,
+        surface = LightSurface,
+        onSurface = LightTextPrimary,
+        surfaceVariant = LightSurfaceVariant,
+        onSurfaceVariant = LightTextSecondary,
+        surfaceContainerLowest = LightSurface,
+        surfaceContainerLow = LightBackground,
+        surfaceContainer = LightSurface,
+        surfaceContainerHigh = LightSurfaceVariant,
+        surfaceContainerHighest = LightSurfaceContainerHigh,
+        outline = LightOutline,
+        outlineVariant = LightOutlineVariant,
+        error = DestructiveRedLight,
+        onError = Color.White,
+        errorContainer = Color(0xFFFDE8EC),
+        onErrorContainer = ensureReadableAccentOn(DestructiveRedLight, Color(0xFFFDE8EC), minRatio = 4.5f)
     )
 }
 
@@ -180,7 +185,7 @@ fun GalleryTheme(
         albumStyle = settings.albumStyle,
         iconStyle = settings.iconStyle,
         backgroundStyle = bgStyle,
-        accentColor = if (useDark) darkPrimary else lightPrimary
+        accentColor = colorScheme.primary
     )
 
     val view = LocalView.current
@@ -212,8 +217,12 @@ fun GalleryTheme(
         MaterialTheme(
             colorScheme = colorScheme,
             typography = typography,
-            shapes = GalleryShapes,
-            content = content
-        )
+            shapes = GalleryShapes
+        ) {
+            CompositionLocalProvider(
+                LocalContentColor provides colorScheme.onBackground,
+                content = content
+            )
+        }
     }
 }

@@ -1,6 +1,9 @@
 package com.arisu.gallery.core.theme
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import kotlin.math.max
+import kotlin.math.min
 
 // Liquid Glass & AMOLED Palette Tokens
 val AmoledBlack = Color(0xFF000000)
@@ -109,4 +112,47 @@ fun parseHexColorOrDefault(hex: String, fallback: Color = BrandPurplePrimary): C
         }
         Color(value)
     }.getOrDefault(fallback)
+}
+
+fun Color.blendWith(other: Color, ratio: Float): Color {
+    val t = ratio.coerceIn(0f, 1f)
+    return Color(
+        red = red + (other.red - red) * t,
+        green = green + (other.green - green) * t,
+        blue = blue + (other.blue - blue) * t,
+        alpha = 1f
+    )
+}
+
+/** WCAG 2.1 contrast ratio between two opaque colours (1.0 .. 21.0). */
+fun contrastRatio(foreground: Color, background: Color): Float {
+    val l1 = foreground.luminance()
+    val l2 = background.luminance()
+    return (max(l1, l2) + 0.05f) / (min(l1, l2) + 0.05f)
+}
+
+/** Picks the higher-contrast foreground colour (dark ink or white) for any background swatch/button. */
+fun readableContentColorFor(
+    background: Color,
+    darkInk: Color = Color(0xFF10121A),
+    lightInk: Color = Color(0xFFFFFFFF)
+): Color = if (contrastRatio(darkInk, background) >= contrastRatio(lightInk, background)) darkInk else lightInk
+
+/**
+ * Ensures an accent colour used for text/icons stays readable against [surface] by gently
+ * lightening it on dark surfaces or darkening it on light surfaces until [minRatio] is met.
+ */
+fun ensureReadableAccentOn(
+    accent: Color,
+    surface: Color,
+    minRatio: Float = 4.5f
+): Color {
+    if (contrastRatio(accent, surface) >= minRatio) return accent
+    val target = if (surface.luminance() < 0.5f) Color.White else Color(0xFF10121A)
+    var candidate = accent
+    for (step in 1..10) {
+        candidate = accent.blendWith(target, step * 0.1f)
+        if (contrastRatio(candidate, surface) >= minRatio) return candidate
+    }
+    return target
 }
