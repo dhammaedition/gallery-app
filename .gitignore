@@ -1,0 +1,41 @@
+# Gradle & Build outputs
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Kotlin compiler caches
+.kotlin/
+
+# Android Studio / IntelliJ IDEA
+*.iml
+.idea/
+.navigation/
+.DS_Store
+Thumbs.db
+
+# Local machine-specific configuration
+local.properties
+*.log
+*.hprof
+
+# Signing keys & secrets (NEVER commit)
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pepk
+*.key
+.env
+.env.*
+
+# Profiler & temp files
+*.tmp
+*.bak
+*.swp

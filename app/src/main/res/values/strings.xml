@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gallery</string>
+    <string name="tagline">YOUR MEMORIES. YOUR SPACE.</string>
+    <string name="developer_name">Amit Rao</string>
+    <string name="developer_designation">Independent Android Developer</string>
+    <string name="developer_description">An independent developer passionate about Android applications, software development, modern UI/UX design and technology.</string>
+    <string name="footer_designed">Designed &amp; Developed by Amit Rao</string>
+    <string name="footer_made_in">Made with care in India.</string>
+    <string name="footer_copyright">© 2026 Amit Rao. All rights reserved.</string>
+    <string name="widget_name">Gallery Memories</string>
+    <string name="widget_description">Displays a favourite or recent photo from your offline Gallery.</string>
+    <string name="widget_refresh_symbol">↻</string>
+</resources>
